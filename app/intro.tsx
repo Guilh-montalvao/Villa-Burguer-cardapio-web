@@ -14,7 +14,7 @@ export default function Intro() {
     if (!show) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const timer = window.setTimeout(() => setShow(false), 1450);
+    const timer = window.setTimeout(() => setShow(false), 1550);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setShow(false);
     };
@@ -42,23 +42,36 @@ export default function Intro() {
           <div className="introPieces">
             <motion.img
               className="introPiece introP0"
-              src="/f-0.webp"
+              src="/bravo.webp"
               alt=""
-              initial={{ opacity: 0, x: -70, y: 30, rotate: -28, scale: 0.7 }}
-              animate={{ opacity: 1, x: 0, y: 0, rotate: -14, scale: 1 }}
+              initial={{ opacity: 0, x: -75, y: -30, rotate: -18, scale: 0.72 }}
+              animate={{ opacity: 1, x: 0, y: 0, rotate: -9, scale: 1 }}
               transition={{
-                delay: 0.22,
+                delay: 0.16,
                 type: "spring",
-                stiffness: 190,
+                stiffness: 185,
                 damping: 16,
               }}
             />
             <motion.img
               className="introPiece introP1"
-              src="/f-1.webp"
+              src="/na-pedra.webp"
               alt=""
-              initial={{ opacity: 0, x: 75, y: -25, rotate: 20, scale: 0.7 }}
-              animate={{ opacity: 1, x: 0, y: 0, rotate: -16, scale: 1 }}
+              initial={{ opacity: 0, x: 75, y: -30, rotate: 16, scale: 0.72 }}
+              animate={{ opacity: 1, x: 0, y: 0, rotate: 8, scale: 1 }}
+              transition={{
+                delay: 0.22,
+                type: "spring",
+                stiffness: 185,
+                damping: 16,
+              }}
+            />
+            <motion.img
+              className="introPiece introP2"
+              src="/villa-kids.webp"
+              alt=""
+              initial={{ opacity: 0, x: -70, y: 45, rotate: -14, scale: 0.72 }}
+              animate={{ opacity: 1, x: 0, y: 0, rotate: -6, scale: 1 }}
               transition={{
                 delay: 0.28,
                 type: "spring",
@@ -67,16 +80,16 @@ export default function Intro() {
               }}
             />
             <motion.img
-              className="introPiece introP2"
-              src="/f-2.webp"
+              className="introPiece introP3"
+              src="/petit-gateau.webp"
               alt=""
-              initial={{ opacity: 0, y: 55, rotate: 0, scale: 0.65 }}
-              animate={{ opacity: 1, y: 0, rotate: 22, scale: 1 }}
+              initial={{ opacity: 0, x: 70, y: 45, rotate: 16, scale: 0.72 }}
+              animate={{ opacity: 1, x: 0, y: 0, rotate: 7, scale: 1 }}
               transition={{
-                delay: 0.36,
+                delay: 0.34,
                 type: "spring",
-                stiffness: 200,
-                damping: 15,
+                stiffness: 185,
+                damping: 16,
               }}
             />
           </div>

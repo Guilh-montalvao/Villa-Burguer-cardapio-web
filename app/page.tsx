@@ -536,6 +536,22 @@ export default function Page() {
     return () => window.removeEventListener("scroll", update);
   }, []);
   useEffect(() => {
+    const root = document.documentElement;
+    const syncScrollColor = () => {
+      const mid = window.innerHeight * 0.45;
+      const kids = document.getElementById("kids")?.getBoundingClientRect();
+      const villa = document.getElementById("villa")?.getBoundingClientRect();
+      let color = scene.bg;
+      if (kids && kids.top <= mid && kids.bottom >= mid) color = "#9b7ef8";
+      else if (villa && villa.top <= mid && villa.bottom >= mid)
+        color = "#ffb517";
+      root.style.setProperty("--scroll-accent", color);
+    };
+    syncScrollColor();
+    window.addEventListener("scroll", syncScrollColor, { passive: true });
+    return () => window.removeEventListener("scroll", syncScrollColor);
+  }, [scene.bg]);
+  useEffect(() => {
     if (loaded)
       try {
         localStorage.setItem("villa-sacola-1", JSON.stringify(cart));
