@@ -963,6 +963,24 @@ export default function Page() {
             </div>
             <div className="legal">Villa Burguer · Montalvânia, MG</div>
           </div>
+          <div className="creditBar">
+            <div className="shell">
+              <a
+                className="creditLink"
+                href="https://www.instagram.com/montal.techstudio/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span>Desenvolvido por</span>
+                <img src="/montal.png" alt="" height="16" />
+                <strong>Montal Technology Studio</strong>
+                <span className="creditHandle">
+                  <Instagram size={13} />
+                  @montal.techstudio
+                </span>
+              </a>
+            </div>
+          </div>
         </footer>
         <noscript>
           <p className="fallback">
