@@ -1785,7 +1785,8 @@ details[open] summary svg {
   margin: 11px 0 0 10px;
 }
 .photo img[src="/casquinha.webp"],
-.photo img[src="/copo.webp"] {
+.photo img[src="/copo.webp"],
+.photo img[src^="/bebidas/"] {
   width: 100%;
   height: 100%;
   object-fit: cover;

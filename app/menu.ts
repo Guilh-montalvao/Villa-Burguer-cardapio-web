@@ -191,19 +191,19 @@ add(
   "na-pedra",
 );
 add(3, "Nuggets com anéis de cebola", null, "", [794, 589, 173, 122]);
-for (const name of [
-  "Coca-Cola lata",
-  "Guaraná lata",
-  "Fanta lata",
-  "Guaraná 1 litro",
-  "Coca-Cola 1 litro",
-  "Limoneto",
-  "H2O limão",
-  "Suco de goiaba 500 ml",
-  "Suco de maracujá 500 ml",
-  "Vinhos",
-])
-  add(4, name, null);
+for (const [name, photo] of [
+  ["Coca-Cola lata", "bebidas/coca-lata"],
+  ["Guaraná lata", "bebidas/guarana-lata"],
+  ["Fanta lata", "bebidas/fanta-lata"],
+  ["Guaraná 1 litro", "bebidas/guarana-1l"],
+  ["Coca-Cola 1 litro", "bebidas/coca-1l"],
+  ["Limoneto", "bebidas/limoneto"],
+  ["H2O limão", "bebidas/h2o-limao"],
+  ["Suco de goiaba 500 ml", "bebidas/suco-goiaba"],
+  ["Suco de maracujá 500 ml", "bebidas/suco-maracuja"],
+  ["Vinhos", "bebidas/vinhos"],
+] as const)
+  add(4, name, null, "", undefined, photo);
 add(
   5,
   "Petit gâteau",
