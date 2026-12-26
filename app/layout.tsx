@@ -7,7 +7,7 @@ import "./style.css";
 import "./community.css";
 const title = "Villa Burguer • Cardápio | Montalvânia, MG";
 const description =
-  "Hambúrgueres artesanais e defumados, picanha na pedra, batatas, tilápia, bebidas, petit gâteau e sorvetes da Villa Burguer. Conheça o Espaço Villa Kids em Montalvânia.";
+  "Hambúrgueres artesanais e defumados, picanha na chapa, batatas, tilápia, bebidas, petit gâteau e sorvetes da Villa Burguer. Conheça o Espaço Villa Kids em Montalvânia.";
 export const metadata: Metadata = {
   metadataBase: new URL("https://villa-burguer-nine.vercel.app"),
   title,

@@ -61,11 +61,11 @@ const scenes = [
     things: [0, 1, 2],
   },
   {
-    bg: "#f36843",
-    light: "#ff9f62",
+    bg: "#e63b35",
+    light: "#ffaaa6",
     title: "PICANHA",
-    note: "Na pedra",
-    tag: "Picanha na pedra",
+    note: "Na chapa",
+    tag: "Picanha na chapa",
     action: "Quero essa",
     slogan: ["Feita pra", "dividir!"],
     things: [6, 0, 7],
@@ -445,7 +445,7 @@ function Portions({ edit }: { edit: (id: number) => void }) {
           <strong>
             Picanha
             <br />
-            <em>na pedra</em>
+            <em>na chapa</em>
           </strong>
           <span className="steakAction">
             Quero essa <Plus size={20} />
@@ -894,7 +894,7 @@ export default function Page() {
               <p>
                 A Villa nasceu como hamburgueria aqui em Montalvânia. Com o
                 tempo, quem sentava às nossas mesas foi dando ideias pra
-                cozinha. O cardápio cresceu e a picanha na pedra virou uma das
+                cozinha. O cardápio cresceu e a picanha na chapa virou uma das
                 favoritas da casa. Pra dividir, tem batata simples, com cheddar
                 e bacon ou com carne seca e cream cheese.
               </p>

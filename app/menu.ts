@@ -185,9 +185,9 @@ add(3, "Batata com carne seca e cream cheese", null, "", [794, 368, 179, 130]);
 add(3, "Filé de tilápia", null, "", [139, 582, 148, 133]);
 add(
   3,
-  "Picanha na pedra",
+  "Picanha na chapa",
   null,
-  "Picanha fatiada na pedra quente, com batata frita pra dividir.",
+  "Picanha fatiada na chapa quente, com batata frita pra dividir.",
   undefined,
   "na-pedra",
 );
@@ -234,7 +234,7 @@ add(
 export const menu = products;
 export const features = [
   "Bravo",
-  "Picanha na pedra",
+  "Picanha na chapa",
   "Petit gâteau",
   "Villa Kids",
 ].map((name) => menu.find((p) => p.name === name)!);

@@ -700,7 +700,7 @@ html:has(.menuTools :focus) {
   text-align: center;
 }
 .c1 {
-  background: #f77f54;
+  background: #e63b35;
 }
 .c2 {
   background: #f5a5b7;
@@ -2071,6 +2071,9 @@ details[open] summary svg {
   font-size: min(19.2cqw, 28cqh);
   top: 22.8%;
   transform: translateX(-50%) scaleY(1.14);
+}
+.flavor1:before {
+  background: radial-gradient(ellipse at 50% 47%, #ff9b9659, transparent 68%);
 }
 .flavor2:before {
   background: radial-gradient(ellipse at 50% 47%, #ffebe4aa, transparent 68%);
