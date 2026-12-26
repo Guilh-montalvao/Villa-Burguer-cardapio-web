@@ -17,6 +17,7 @@ import {
   ChevronRight,
   Flame,
   IceCreamBowl,
+  Sparkles,
   Plus,
   Minus,
   Search,
@@ -78,6 +79,16 @@ const scenes = [
     action: "Quero esse",
     slogan: ["Só mais uma", "colherada!"],
     things: [4, 5, 5],
+  },
+  {
+    bg: "#56c3f9",
+    light: "#c4ecff",
+    title: "VILLA KIDS",
+    note: "Com Fini e Danoninho",
+    tag: "Combo Kids • 90 g",
+    action: "Quero esse",
+    slogan: ["Diversão em cada", "mordida!"],
+    things: [8, 10, 9],
   },
 ];
 function Logo() {
@@ -754,6 +765,8 @@ export default function Page() {
                 <strong>
                   {current.group === 5 ? (
                     <IceCreamBowl size={23} />
+                  ) : current.name === "Villa Kids" ? (
+                    <Sparkles size={21} />
                   ) : (
                     <Flame size={21} fill="currentColor" />
                   )}

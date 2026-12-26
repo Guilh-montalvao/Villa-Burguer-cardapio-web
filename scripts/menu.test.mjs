@@ -43,7 +43,7 @@ test("Picanha e três tipos de batata preservam a consulta no WhatsApp", () => {
 test("Os destaques apontam para os pratos certos, sem alterar sacolas antigas", () => {
   assert.deepEqual(
     features.map((p) => p.name),
-    ["Bravo", "Picanha na pedra", "Petit gâteau"],
+    ["Bravo", "Picanha na pedra", "Petit gâteau", "Villa Kids"],
   );
   assert.deepEqual(
     menu.slice(1, 3).map((p) => p.name),
@@ -52,10 +52,10 @@ test("Os destaques apontam para os pratos certos, sem alterar sacolas antigas", 
   assert.ok(features.every((p) => p.photo && p.desc && menu[p.id] === p));
   assert.deepEqual(
     features.map((p) => p.price),
-    [44, null, null],
+    [44, null, null, 33],
   );
   const cart = features.map((p) => ({ id: p.id, qty: 1, note: "", extra: [] }));
-  assert.equal(sum(cart), 44);
+  assert.equal(sum(cart), 77);
   assert.match(order(cart), /Picanha na pedra — Consultar valor/);
   assert.match(order(cart), /Petit gâteau — Consultar valor/);
 });

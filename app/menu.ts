@@ -98,8 +98,9 @@ add(
   2,
   "Villa Kids",
   33,
-  "Burguer de 90 g, mussarela, molho especial e refrigerante de 200 ml.",
-  [69, 820, 97, 93],
+  "Burguer de 90 g, mussarela, molho especial, refrigerante de 200 ml, Fini Tubes e Danoninho.",
+  undefined,
+  "villa-kids",
 );
 add(
   2,
@@ -231,9 +232,12 @@ add(
   "copo",
 );
 export const menu = products;
-export const features = ["Bravo", "Picanha na pedra", "Petit gâteau"].map(
-  (name) => menu.find((p) => p.name === name)!,
-);
+export const features = [
+  "Bravo",
+  "Picanha na pedra",
+  "Petit gâteau",
+  "Villa Kids",
+].map((name) => menu.find((p) => p.name === name)!);
 export const extras: [string, number][] = [
   ["Bacon", 8],
   ["Cheddar", 3],
