@@ -536,7 +536,8 @@ export default function Page() {
     return () => window.removeEventListener("scroll", update);
   }, []);
   useEffect(() => {
-    const root = document.documentElement;
+    const color = scene.bg;
+    document.documentElement.style.setProperty("--scroll-accent", color);
     let styleEl = document.getElementById(
       "villa-scroll-theme",
     ) as HTMLStyleElement | null;
@@ -545,23 +546,7 @@ export default function Page() {
       styleEl.id = "villa-scroll-theme";
       document.head.appendChild(styleEl);
     }
-    let lastColor = "";
-    const syncScrollColor = () => {
-      const mid = window.innerHeight * 0.45;
-      const kids = document.getElementById("kids")?.getBoundingClientRect();
-      const villa = document.getElementById("villa")?.getBoundingClientRect();
-      let color = scene.bg;
-      if (kids && kids.top <= mid && kids.bottom >= mid) color = "#9b7ef8";
-      else if (villa && villa.top <= mid && villa.bottom >= mid)
-        color = "#ffb517";
-      if (color === lastColor) return;
-      lastColor = color;
-      root.style.setProperty("--scroll-accent", color);
-      styleEl!.textContent = `html::-webkit-scrollbar-thumb,dialog::-webkit-scrollbar-thumb{background:${color}!important}html::-webkit-scrollbar-thumb:hover,dialog::-webkit-scrollbar-thumb:hover{background:#19140e!important}@supports not selector(::-webkit-scrollbar){html,dialog{scrollbar-color:${color} #f4e6ca!important}}`;
-    };
-    syncScrollColor();
-    window.addEventListener("scroll", syncScrollColor, { passive: true });
-    return () => window.removeEventListener("scroll", syncScrollColor);
+    styleEl.textContent = `html::-webkit-scrollbar-track{background:${color}!important}html::-webkit-scrollbar-thumb{background:#19140e!important;border:3px solid ${color}!important}html::-webkit-scrollbar-thumb:hover{background:#38281b!important}@supports not selector(::-webkit-scrollbar){html{scrollbar-color:#19140e ${color}!important}}`;
   }, [scene.bg]);
   useEffect(() => {
     if (loaded)

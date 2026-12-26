@@ -1597,26 +1597,38 @@ html::-webkit-scrollbar,
 dialog::-webkit-scrollbar {
   width: 13px;
 }
-html::-webkit-scrollbar-track,
+html::-webkit-scrollbar-track {
+  background: var(--scroll-accent, #ffad10);
+}
 dialog::-webkit-scrollbar-track {
   background: #f4e6ca;
 }
-html::-webkit-scrollbar-thumb,
+html::-webkit-scrollbar-thumb {
+  background: var(--ink);
+  border: 3px solid var(--scroll-accent, #ffad10);
+  border-radius: 16px;
+  min-height: 45px;
+}
 dialog::-webkit-scrollbar-thumb {
-  background: var(--scroll-accent, #ffad10);
+  background: #4b3626;
   border: 3px solid #f4e6ca;
   border-radius: 16px;
   min-height: 45px;
 }
-html::-webkit-scrollbar-thumb:hover,
+html::-webkit-scrollbar-thumb:hover {
+  background: #38281b;
+}
 dialog::-webkit-scrollbar-thumb:hover {
   background: var(--ink);
 }
 @supports not selector(::-webkit-scrollbar) {
-  html,
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink) var(--scroll-accent, #ffad10);
+  }
   dialog {
     scrollbar-width: thin;
-    scrollbar-color: var(--scroll-accent, #ffad10) #f4e6ca;
+    scrollbar-color: #4b3626 #f4e6ca;
   }
 }
 dialog {
