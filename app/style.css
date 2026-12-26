@@ -51,9 +51,14 @@ button:disabled {
 }
 header {
   position: fixed;
-  inset: 0 0 auto;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 20;
-  transition: 0.35s;
+  transform: translate3d(0, 0, 0);
+  transition:
+    background-color 0.35s,
+    box-shadow 0.35s;
 }
 header .shell {
   height: clamp(78px, 11svh, 110px);

@@ -580,71 +580,74 @@ export default function Page() {
   return (
     <MotionConfig reducedMotion="user">
       <Intro />
-      <main id="inicio" style={theme}>
-        <header className={(down ? "compact " : "") + (nav ? "opened" : "")}>
-          <div className="shell flex items-center justify-between">
-            <Logo />
-            <nav id="nav" onClick={() => setNav(false)}>
-              <a href="#inicio">Início</a>
+      <header
+        style={theme}
+        className={(down ? "compact " : "") + (nav ? "opened" : "")}
+      >
+        <div className="shell flex items-center justify-between">
+          <Logo />
+          <nav id="nav" onClick={() => setNav(false)}>
+            <a href="#inicio">Início</a>
+            <a
+              href="#cardapio"
+              onClick={() => {
+                setGroup(0);
+                setQuery("");
+              }}
+            >
+              Cardápio
+            </a>
+            {[
+              ["porcoes", "Porções"],
+              ["sobremesas", "Sobremesas"],
+            ].map(([anchor, label]) => (
               <a
-                href="#cardapio"
-                onClick={() => {
-                  setGroup(0);
-                  setQuery("");
+                key={anchor}
+                href={"#" + anchor}
+                onClick={(event) => {
+                  if (terms || group) {
+                    event.preventDefault();
+                    setGroup(0);
+                    setQuery("");
+                    requestAnimationFrame(() => {
+                      document.getElementById(anchor)?.scrollIntoView();
+                    });
+                  }
                 }}
               >
-                Cardápio
+                {label}
               </a>
-              {[
-                ["porcoes", "Porções"],
-                ["sobremesas", "Sobremesas"],
-              ].map(([anchor, label]) => (
-                <a
-                  key={anchor}
-                  href={"#" + anchor}
-                  onClick={(event) => {
-                    if (terms || group) {
-                      event.preventDefault();
-                      setGroup(0);
-                      setQuery("");
-                      requestAnimationFrame(() => {
-                        document.getElementById(anchor)?.scrollIntoView();
-                      });
-                    }
-                  }}
-                >
-                  {label}
-                </a>
-              ))}
-              <a href="#villa">A Villa</a>
-              <a href="#kids">Espaço Kids</a>
-              <a href="#avaliacoes">Avaliações</a>
-              <a href="#contato">Contato</a>
-            </nav>
-            <div className="flex items-center gap-3">
-              <button
-                className="bag pill"
-                onClick={() => {
-                  setPanel("bag");
-                  setNav(false);
-                }}
-              >
-                <ShoppingBag size={20} />
-                <span>Sacola</span>
-                <b aria-live="polite">{count}</b>
-              </button>
-              <button
-                aria-label="Menu de navegação"
-                aria-expanded={nav}
-                aria-controls="nav"
-                className="mobileNav"
-                onClick={() => setNav(!nav)}
-              >
-                {nav ? <X /> : <Menu />}
-              </button>
-            </div>
+            ))}
+            <a href="#villa">A Villa</a>
+            <a href="#kids">Espaço Kids</a>
+            <a href="#avaliacoes">Avaliações</a>
+            <a href="#contato">Contato</a>
+          </nav>
+          <div className="flex items-center gap-3">
+            <button
+              className="bag pill"
+              onClick={() => {
+                setPanel("bag");
+                setNav(false);
+              }}
+            >
+              <ShoppingBag size={20} />
+              <span>Sacola</span>
+              <b aria-live="polite">{count}</b>
+            </button>
+            <button
+              aria-label="Menu de navegação"
+              aria-expanded={nav}
+              aria-controls="nav"
+              className="mobileNav"
+              onClick={() => setNav(!nav)}
+            >
+              {nav ? <X /> : <Menu />}
+            </button>
           </div>
-        </header>
+        </div>
+      </header>
+      <main id="inicio" style={theme}>
         <section
           className={"stage flavor" + index}
           aria-label="Destaques"
